@@ -42,6 +42,7 @@ See [`plugins/chess`](plugins/chess) for the code and its tests.
 - **Docs:** create and edit documents, read them as Markdown, comments, export to PDF.
 - **Tasks and Contacts:** task lists and tasks; search, create and edit contacts and their groups.
 - **Files stay where you say:** it attaches to a mail or uploads to Drive only from the folders you list in its settings.
+- **Ready at once:** a small Rust launcher answers Claude's handshake and the list of tools from a snapshot of the pinned server in about 20 ms, and starts the Python server on the first call (about 5 s, once per session); a session that never touches Google never starts it. On its first start it downloads the launcher for your system from this repository's release `gworkspace-<version>`, checked against the release's `SHA256SUMS`.
 
 **Your own Google client (once, free):**
 
@@ -85,11 +86,12 @@ claude-toolkit/
 │   └── marketplace.json   # the catalog: one entry per plugin
 ├── plugins/
 │   ├── chess/             # chess against Claude in a pane (mod)
-│   ├── gworkspace/        # Google Workspace for Claude (MCP server)
+│   ├── gworkspace/        # Google Workspace for Claude (MCP server behind a Rust launcher)
 │   └── meowzik/           # a music player beside the chat (mod)
 ├── scripts/
 │   └── check.sh           # validate the marketplace, then validate and test every plugin
-└── .github/workflows/     # CI runs scripts/check.sh
+├── Cargo.toml             # Cargo workspace of the plugins with a Rust binary
+└── .github/workflows/     # ci.yml runs scripts/check.sh; rust.yml builds the Rust binaries and publishes their releases
 ```
 
 Each plugin keeps Claude Code's own layout inside its folder (`hooks/` for a mod, `.mcp.json` for an MCP server, `skills/`, `commands/`, `agents/`), so a plugin that mixes kinds stays in one place.

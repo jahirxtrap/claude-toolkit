@@ -1,6 +1,6 @@
 {
   "name": "gworkspace",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Google Workspace for Claude: Gmail, Drive, Calendar, Sheets, Docs, Tasks and Contacts, through the Workspace MCP server running on your machine with your own Google Cloud client. Read, search and send mail, keep files in Drive, plan in Calendar and work in Sheets and Docs.",
   "author": {
     "name": "jahirtrap",

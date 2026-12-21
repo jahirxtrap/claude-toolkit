@@ -1,0 +1,12 @@
+[package]
+name = "gworkspace"
+version = "0.2.0"
+description = "Answers the Workspace MCP server's handshake and lists at once and starts the server on the first call."
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+publish = false
+
+[dependencies]
+serde_json.workspace = true

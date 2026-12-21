@@ -2,6 +2,10 @@
 plugins/*/.claude-plugin/types/
 plugins/*/tsconfig.json
 
+# Rust builds and the binaries a launcher fetches
+target/
+plugins/*/bin/
+
 # Dependencies and editors
 node_modules/
 .idea/

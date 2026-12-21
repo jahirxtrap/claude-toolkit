@@ -14,7 +14,8 @@ claude-toolkit/
 │   ├── .mcp.json                     # an MCP server
 │   └── skills/ commands/ agents/     # the other kinds, as Claude Code lays them out
 ├── scripts/check.sh                  # what CI runs: validate and test everything
-└── .github/workflows/ci.yml
+├── Cargo.toml                        # Cargo workspace of the plugins with a Rust binary
+└── .github/workflows/                # ci.yml runs check.sh; rust.yml builds and releases the Rust binaries
 ```
 
 A plugin is organized by what it is, not by kind: one that brings a mod, an MCP server and a skill keeps them all in its own folder.
@@ -31,6 +32,8 @@ A change to a plugin bumps its version in both `plugin.json` and its marketplace
 ## MCP servers
 
 A plugin's `.mcp.json` starts its server from the plugin itself: the server's code ships inside the plugin folder and runs from `${CLAUDE_PLUGIN_ROOT}`, the copy Claude Code installed, so it stays on the installed version until the plugin is updated. Never fetch the code when it starts (`uvx --from git+…`, an unpinned `npx -y <package>`). Third-party packages are pinned and nothing is built: a Python server runs with `uv run --no-project --python <requires-python> --with-requirements ${CLAUDE_PLUGIN_ROOT}/constraints.txt python -m <package>` and `PYTHONPATH=${CLAUDE_PLUGIN_ROOT}/src` in its `env`, so a new version reuses the environment of the same pins and starts in about 2 s (building per version with `uvx --from` went past the CLI's 30 s connect limit).
+
+A plugin may put a Rust binary in front of its server (`plugins/<name>/Cargo.toml`, a member of the root `Cargo.toml`): `.mcp.json` runs `launch.py`, which fetches `<name>-<version>-<target>` from the GitHub release `<name>-<version>` (checked against `SHA256SUMS`) into the plugin's `bin/`. gworkspace's binary answers the handshake and the lists from `snapshot.json` and starts the Python server, the command after `--`, on the first call; run `snapshot.py` after every change to `constraints.txt` or to that command. `.github/workflows/rust.yml` builds six targets and publishes the release on a tag `<name>-<version>`; push the version commit, then the tag, and let the release finish before users update.
 
 ## Developing
 

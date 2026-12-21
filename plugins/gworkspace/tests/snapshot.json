@@ -1,0 +1,18 @@
+{
+  "filled": ["USER_GOOGLE_EMAIL"],
+  "versions": ["2025-03-26", "2025-06-18"],
+  "initialize": {
+    "protocolVersion": "2025-06-18",
+    "capabilities": {"tools": {"listChanged": true}},
+    "serverInfo": {"name": "fake"},
+    "instructions": "Connected Google account: ${USER_GOOGLE_EMAIL}"
+  },
+  "tools/list": {
+    "tools": [
+      {
+        "name": "search",
+        "inputSchema": {"type": "object", "properties": {"user_google_email": {"type": "string", "default": "${USER_GOOGLE_EMAIL}"}}}
+      }
+    ]
+  }
+}
